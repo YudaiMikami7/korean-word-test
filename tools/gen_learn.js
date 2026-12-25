@@ -241,7 +241,15 @@ const GUIDES = [
   ["memory-types", "あなたの暗記タイプはどれ？誤答パターンでわかる16タイプ診断の読み方"],
   ["how-to-use", "k-tangoの使い方：最初の1週間の進め方"],
   ["review-system", "PWRと復習のしくみ：次に出る単語はどう決まるか"],
-  ["word-data", "収録単語4,333語の分け方と、四択の選択肢の作り方"]
+  ["word-data", "収録単語4,333語の分け方と、四択の選択肢の作り方"],
+  ["topik-overview", "TOPIK（韓国語能力試験）とは？級・試験形式・申し込みの流れ"],
+  ["hangul-kentei", "「ハングル」能力検定試験とは？級・合格点・申し込みの流れ"],
+  ["topik-vs-hangul", "TOPIKとハングル検定の違い：目的別の選び方"],
+  ["first-steps", "ハングルを覚えたら次は単語：最初の100語の進め方"],
+  ["kanji-words", "漢字語は音読みから覚える：日本語話者のための単語の増やし方"],
+  ["numbers", "韓国語の数字は2種類：漢字語と固有語の使い分け"],
+  ["pronunciation", "つづりと発音が違う理由：単語で覚える韓国語の発音変化"],
+  ["hada-verbs", "하다で語彙を増やす：動詞と形容詞の見分け方"]
 ];
 const totalWords = rooms.reduce((a, r) => a + r.words.length, 0);
 const begTotal = rooms.filter(r => r.lv === "beginner").reduce((a, r) => a + r.words.length, 0);
