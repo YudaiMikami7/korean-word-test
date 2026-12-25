@@ -238,7 +238,10 @@ ${rows}
 const GUIDES = [
   ["forgetting-curve", "「韓国語の単語が覚えられない」を科学で解決する — 忘却曲線と分散学習の実践ガイド"],
   ["topik-vocab", "TOPIK単語対策：初級1,671語・中級2,662語をどの順番で覚えるか"],
-  ["memory-types", "あなたの暗記タイプはどれ？誤答パターンでわかる16タイプ診断の読み方"]
+  ["memory-types", "あなたの暗記タイプはどれ？誤答パターンでわかる16タイプ診断の読み方"],
+  ["how-to-use", "k-tangoの使い方：最初の1週間の進め方"],
+  ["review-system", "PWRと復習のしくみ：次に出る単語はどう決まるか"],
+  ["word-data", "収録単語4,333語の分け方と、四択の選択肢の作り方"]
 ];
 const totalWords = rooms.reduce((a, r) => a + r.words.length, 0);
 const begTotal = rooms.filter(r => r.lv === "beginner").reduce((a, r) => a + r.words.length, 0);
