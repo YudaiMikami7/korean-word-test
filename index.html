@@ -2647,6 +2647,19 @@ body.bigtext .set-d{font-size:13.5px}
 .pv-name em{display:block;font-size:10.5px;font-weight:800;color:#999;font-style:normal;margin-top:2px}
 .pv-msg{font-size:10.5px;font-weight:800;color:#AAA;margin-top:6px;line-height:1.5}
 .pv-in .d5-go{margin-top:11px}
+/* ===== トップの説明文（ホーム画面の下） ===== */
+#home-about{display:none;padding:28px 16px 64px;background:#E3A38D;position:relative;z-index:1}
+#s-home.on:not(:has(.home-wrap.status,.home-wrap.listmode))~#home-about{display:block}
+#s-home.on{min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))} /* 説明文がホームの最初の1画面に入り込まないようにする */
+.sg-scroll{overscroll-behavior:contain} /* すごろくの端まで動かしても、ページごと説明文へ流れないようにする */
+@media (display-mode:standalone),(display-mode:fullscreen){#s-home.on~#home-about{display:none!important}}
+.ha-card{background:#fff;color:#1f1a17;border-radius:16px;padding:24px 20px;line-height:1.85}
+.ha-card h1{font-size:19px;line-height:1.5;margin:0 0 10px}
+.ha-card h2{font-size:16px;margin:22px 0 6px;padding-left:10px;border-left:5px solid #E0831A}
+.ha-card p,.ha-card li{font-size:15px;margin:0 0 6px}
+.ha-card ul{margin:0;padding-left:20px}
+.ha-card a{color:#C25A00}
+.ha-foot{margin-top:22px!important;display:flex;gap:18px;flex-wrap:wrap;font-size:14px!important}
 </style>
 <!-- アクセス解析: Cloudflare Web Analytics（プロキシ経由で自動計測。手動ビーコン不要） -->
 <script src="ga.js?v=2608"></script>
@@ -2737,6 +2750,25 @@ body.bigtext .set-d{font-size:13.5px}
   <div class="screen" id="s-type"></div>
   <!-- SPECIAL WORLD: プリQQ -->
   <div class="screen" id="s-priqq"></div>
+  <!-- トップの説明文。ホーム表示中だけ、ホーム画面の下にスクロールで読める（他の画面・単語帳モード・ホーム画面に追加したアプリでは出さない） -->
+  <section id="home-about" aria-label="k-tangoについて">
+    <div class="ha-card">
+      <h1>k-tango（ケータンゴ）は、韓国語の単語をテスト形式で覚える無料の学習アプリです。</h1>
+      <p>TOPIK初級・中級レベルの4,333語を収録し、四択と書き取りで出題します。答えた結果から単語ごとの記憶の定着度を推定し、忘れかけた単語を優先して復習できます。会員登録もインストールも必要ありません。</p>
+      <h2>はじめての方へ</h2>
+      <ul>
+        <li><a href="about.html">このアプリについて・使い方</a></li>
+        <li><a href="learn/">韓国語単語帳一覧（初級・中級 全4,333語）</a></li>
+      </ul>
+      <h2>学習ガイド</h2>
+      <ul>
+        <li><a href="guide/forgetting-curve.html">忘却曲線と分散学習の実践ガイド</a></li>
+        <li><a href="guide/topik-vocab.html">TOPIK単語対策：どの順番で覚えるか</a></li>
+        <li><a href="guide/memory-types.html">16タイプ暗記診断の読み方</a></li>
+      </ul>
+      <p class="ha-foot"><a href="operator.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a></p>
+    </div>
+  </section>
 </div>
 <div id="present-modal"></div>
 <div id="gacha-modal"></div><!-- テストのごほうびのガチャ（メール指示 2026-08-01） -->
@@ -10934,7 +10966,7 @@ function openSettings(){if(!document.getElementById("settings-modal").classList.
       ${/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)?`<div class="cc-item cc-note">📲 Safariの共有 →「ホーム画面に追加」でアプリのように使えます</div>`:""}
       ${MONETIZE.donateUrl?`<div class="cc-item" style="justify-content:center">${donateBtnHTML('btn donate-r full')}</div>`:""}
     </div>
-    <div class="cc-links"><a href="learn/">単語帳一覧</a><a href="about.html">このアプリについて</a><a href="privacy.html">プライバシー</a></div>
+    <div class="cc-links"><a href="learn/">単語帳一覧</a><a href="about.html">このアプリについて</a><a href="operator.html">運営者情報</a><a href="privacy.html">プライバシー</a></div>
   </div>`;
   m.classList.add("on");
   // 背景（ポップアップ外）タップ＋カードを上から下へスワイプで閉じる（×と同じ挙動。v2.114）

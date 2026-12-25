@@ -34,6 +34,14 @@
   .note{background:#FFF4E6;border:1px solid #F2D9B3;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6b5f58;margin:14px 0}
   .cta{display:inline-block;margin:10px 0 4px;background:#1f1a17;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:13px 24px;border-radius:999px}
   a{color:#C25A00}
+  td.pic{width:52px;padding:4px}
+  td.pic img{display:block;width:44px;height:44px;object-fit:contain}
+  .pick{background:#FFF9F1;border:1px solid #F2D9B3;border-radius:12px;padding:12px 14px;margin:10px 0}
+  .pick h3{font-size:17px;margin:0 0 4px}
+  .pick h3 span{font-size:13.5px;font-weight:400;color:#6b5f58;margin-left:8px}
+  .pick p{margin:0 0 6px}
+  .pick .ex{margin:0;font-size:14.5px;color:#4a403a}
+  .pick .ex b{display:block;font-size:15.5px;color:#1f1a17}
   nav.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;font-weight:700;font-size:14.5px}
   footer.nav{margin-top:28px;text-align:center;font-size:14px;line-height:2.2}
   footer.nav a{color:#fff;font-weight:700;margin:0 10px;text-decoration:none}
@@ -41,7 +49,7 @@
   .roomlist li{background:#FFF4E6;border:1px solid #F2D9B3;border-radius:12px}
   .roomlist a{display:block;padding:11px 13px;text-decoration:none;font-weight:700;font-size:14.5px}
   .roomlist span{display:block;font-weight:400;font-size:12.5px;color:#6b5f58}
-  @media(max-width:560px){.roomlist{grid-template-columns:1fr}.wrap{padding:20px 10px 56px}.card{padding:20px 12px}}
+  @media(max-width:560px){.roomlist{grid-template-columns:1fr}.wrap{padding:20px 10px 56px}.card{padding:20px 12px}th,td{padding:7px 4px}td.kana{white-space:normal}}
 </style>
 <script src="../ga.js?v=2512"></script>
 </head>
@@ -56,110 +64,114 @@
   <h2>学習のヒント</h2>
   <p>一度にすべて覚える必要はありません。10語ずつ区切って「読む→隠して思い出す→答え合わせ」を繰り返すと定着しやすくなります。</p>
   <p><a class="cta" href="../">▶ この単語をアプリでテストする（無料）</a></p>
+  <h2>このページで押さえたい3語</h2>
+<div class="pick"><h3><b lang="ko">속상하다</b><span>しゃくにさわる、気に障る</span></h3><p>思いどおりにならず「つらい、悔しい」。怒りより心の痛みに近い。</p><p class="ex"><b lang="ko">시험에 떨어져서 속상해요.</b>試験に落ちてつらいです。</p></div>
+<div class="pick"><h3><b lang="ko">넉넉하다</b><span>十分だ、豊かだ</span></h3><p>時間やお金、大きさに「余裕がある」。</p><p class="ex"><b lang="ko">시간이 넉넉하니까 천천히 하세요.</b>時間に余裕があるのでゆっくりしてください。</p></div>
+<div class="pick"><h3><b lang="ko">속이다</b><span>あざむく、だます</span></h3><p>人を「だます」。「だまされる」は속다。</p><p class="ex"><b lang="ko">친구를 속이면 안 돼요.</b>友達をだましてはいけません。</p></div>
   <h2>中級WORLD17 単語リスト（100語）</h2>
   <table>
-    <thead><tr><th>#</th><th>韓国語</th><th>読みガイド</th><th>意味（日本語）</th></tr></thead>
+    <thead><tr><th>#</th><th>絵</th><th>韓国語</th><th>読みガイド</th><th>意味（日本語）</th></tr></thead>
     <tbody>
-<tr><td class="num">1</td><td class="ko" lang="ko">햇볕</td><td class="kana">ヘッピョッ</td><td>日差し、日光</td></tr>
-<tr><td class="num">2</td><td class="ko" lang="ko">실내</td><td class="kana">シルネ</td><td>室内</td></tr>
-<tr><td class="num">3</td><td class="ko" lang="ko">번역</td><td class="kana">ポンヨク</td><td>翻訳</td></tr>
-<tr><td class="num">4</td><td class="ko" lang="ko">속이다</td><td class="kana">ソクイダ</td><td>あざむく、だます</td></tr>
-<tr><td class="num">5</td><td class="ko" lang="ko">로또</td><td class="kana">ロト</td><td>ロット、宝くじ</td></tr>
-<tr><td class="num">6</td><td class="ko" lang="ko">불가능</td><td class="kana">プルガヌン</td><td>不可能</td></tr>
-<tr><td class="num">7</td><td class="ko" lang="ko">열흘</td><td class="kana">ヨルフル</td><td>十日</td></tr>
-<tr><td class="num">8</td><td class="ko" lang="ko">자판기</td><td class="kana">チャパンギ</td><td>自販機</td></tr>
-<tr><td class="num">9</td><td class="ko" lang="ko">용돈</td><td class="kana">ヨンドン</td><td>小遣い</td></tr>
-<tr><td class="num">10</td><td class="ko" lang="ko">머지않다</td><td class="kana">モジアンタ</td><td>遠くない</td></tr>
-<tr><td class="num">11</td><td class="ko" lang="ko">이루다</td><td class="kana">イルダ</td><td>成す、作り上げる</td></tr>
-<tr><td class="num">12</td><td class="ko" lang="ko">보관실</td><td class="kana">ポグァンシル</td><td>保管室</td></tr>
-<tr><td class="num">13</td><td class="ko" lang="ko">성당</td><td class="kana">ソンダン</td><td>聖堂</td></tr>
-<tr><td class="num">14</td><td class="ko" lang="ko">이것저것</td><td class="kana">イゴッチョゴッ</td><td>あれこれ</td></tr>
-<tr><td class="num">15</td><td class="ko" lang="ko">의논</td><td class="kana">ウィノン</td><td>相談、議論</td></tr>
-<tr><td class="num">16</td><td class="ko" lang="ko">밉다</td><td class="kana">ミプタ</td><td>憎い、醜い</td></tr>
-<tr><td class="num">17</td><td class="ko" lang="ko">처리</td><td class="kana">チョリ</td><td>処理</td></tr>
-<tr><td class="num">18</td><td class="ko" lang="ko">머리카락</td><td class="kana">モリカラク</td><td>髪、髪の毛</td></tr>
-<tr><td class="num">19</td><td class="ko" lang="ko">작업</td><td class="kana">チャクオプ</td><td>作業</td></tr>
-<tr><td class="num">20</td><td class="ko" lang="ko">이런저런</td><td class="kana">イロンジョロン</td><td>あれこれ</td></tr>
-<tr><td class="num">21</td><td class="ko" lang="ko">바깥</td><td class="kana">パカッ</td><td>外、屋外、表</td></tr>
-<tr><td class="num">22</td><td class="ko" lang="ko">황당하다</td><td class="kana">ファンダンハダ</td><td>とてつもない、とんでもない</td></tr>
-<tr><td class="num">23</td><td class="ko" lang="ko">계산대</td><td class="kana">キェサンデ</td><td>レジ</td></tr>
-<tr><td class="num">24</td><td class="ko" lang="ko">넉넉하다</td><td class="kana">ノクノクハダ</td><td>十分だ、豊かだ</td></tr>
-<tr><td class="num">25</td><td class="ko" lang="ko">떼다</td><td class="kana">テダ</td><td>取る、離す</td></tr>
-<tr><td class="num">26</td><td class="ko" lang="ko">모음</td><td class="kana">モウム</td><td>母音</td></tr>
-<tr><td class="num">27</td><td class="ko" lang="ko">적어지다</td><td class="kana">チョクオジダ</td><td>少なくなる</td></tr>
-<tr><td class="num">28</td><td class="ko" lang="ko">쓸데없다</td><td class="kana">スルデオプタ</td><td>無用だ、使い道がない</td></tr>
-<tr><td class="num">29</td><td class="ko" lang="ko">포근하다</td><td class="kana">ポグンハダ</td><td>暖かい、穏やかだ</td></tr>
-<tr><td class="num">30</td><td class="ko" lang="ko">붉다</td><td class="kana">プクタ</td><td>赤い</td></tr>
-<tr><td class="num">31</td><td class="ko" lang="ko">속담</td><td class="kana">ソクタム</td><td>ことわざ</td></tr>
-<tr><td class="num">32</td><td class="ko" lang="ko">격려</td><td class="kana">キョクリョ</td><td>激励</td></tr>
-<tr><td class="num">33</td><td class="ko" lang="ko">조심</td><td class="kana">チョシム</td><td>用心すること</td></tr>
-<tr><td class="num">34</td><td class="ko" lang="ko">박스</td><td class="kana">パクス</td><td>ボックス</td></tr>
-<tr><td class="num">35</td><td class="ko" lang="ko">동창</td><td class="kana">トンチャン</td><td>同窓</td></tr>
-<tr><td class="num">36</td><td class="ko" lang="ko">하루하루</td><td class="kana">ハルハル</td><td>一日一日</td></tr>
-<tr><td class="num">37</td><td class="ko" lang="ko">후반전</td><td class="kana">フバンジョン</td><td>後半戦</td></tr>
-<tr><td class="num">38</td><td class="ko" lang="ko">회비</td><td class="kana">フェビ</td><td>会費</td></tr>
-<tr><td class="num">39</td><td class="ko" lang="ko">수수료</td><td class="kana">ススリョ</td><td>手数料</td></tr>
-<tr><td class="num">40</td><td class="ko" lang="ko">장가가다</td><td class="kana">チャンガガダ</td><td>(男性が)結婚する</td></tr>
-<tr><td class="num">41</td><td class="ko" lang="ko">속상하다</td><td class="kana">ソクサンハダ</td><td>しゃくにさわる、気に障る</td></tr>
-<tr><td class="num">42</td><td class="ko" lang="ko">인생</td><td class="kana">インセン</td><td>人生</td></tr>
-<tr><td class="num">43</td><td class="ko" lang="ko">이불</td><td class="kana">イブル</td><td>布団</td></tr>
-<tr><td class="num">44</td><td class="ko" lang="ko">구입</td><td class="kana">クイプ</td><td>購入</td></tr>
-<tr><td class="num">45</td><td class="ko" lang="ko">중심지</td><td class="kana">チュンシムジ</td><td>中心地</td></tr>
-<tr><td class="num">46</td><td class="ko" lang="ko">무서워하다</td><td class="kana">ムソウォハダ</td><td>怖い</td></tr>
-<tr><td class="num">47</td><td class="ko" lang="ko">목마르다</td><td class="kana">モクマルダ</td><td>喉が渇く</td></tr>
-<tr><td class="num">48</td><td class="ko" lang="ko">철학</td><td class="kana">チョルハク</td><td>哲学</td></tr>
-<tr><td class="num">49</td><td class="ko" lang="ko">숨다</td><td class="kana">スムダ</td><td>隠れる</td></tr>
-<tr><td class="num">50</td><td class="ko" lang="ko">내복</td><td class="kana">ネボク</td><td>下着</td></tr>
-<tr><td class="num">51</td><td class="ko" lang="ko">시외버스</td><td class="kana">シウェボス</td><td>市外バス</td></tr>
-<tr><td class="num">52</td><td class="ko" lang="ko">제사</td><td class="kana">チェサ</td><td>法事、祭祀</td></tr>
-<tr><td class="num">53</td><td class="ko" lang="ko">흔하다</td><td class="kana">フンハダ</td><td>ありふれている</td></tr>
-<tr><td class="num">54</td><td class="ko" lang="ko">외래어</td><td class="kana">ウェレオ</td><td>外来語</td></tr>
-<tr><td class="num">55</td><td class="ko" lang="ko">잔소리</td><td class="kana">チャンソリ</td><td>小言</td></tr>
-<tr><td class="num">56</td><td class="ko" lang="ko">식초</td><td class="kana">シクチョ</td><td>酢</td></tr>
-<tr><td class="num">57</td><td class="ko" lang="ko">왕</td><td class="kana">ワン</td><td>王</td></tr>
-<tr><td class="num">58</td><td class="ko" lang="ko">알아주다</td><td class="kana">アルアジュダ</td><td>認める</td></tr>
-<tr><td class="num">59</td><td class="ko" lang="ko">집중력</td><td class="kana">チプチュンリョク</td><td>集中力</td></tr>
-<tr><td class="num">60</td><td class="ko" lang="ko">나서다</td><td class="kana">ナソダ</td><td>進み出る、関与する</td></tr>
-<tr><td class="num">61</td><td class="ko" lang="ko">한숨</td><td class="kana">ハンスム</td><td>一息、一休み、溜息</td></tr>
-<tr><td class="num">62</td><td class="ko" lang="ko">대신</td><td class="kana">テシン</td><td>代わり</td></tr>
-<tr><td class="num">63</td><td class="ko" lang="ko">신혼여행</td><td class="kana">シンホンヨヘン</td><td>新婚旅行</td></tr>
-<tr><td class="num">64</td><td class="ko" lang="ko">판매</td><td class="kana">パンメ</td><td>販売</td></tr>
-<tr><td class="num">65</td><td class="ko" lang="ko">농부</td><td class="kana">ノンブ</td><td>農夫</td></tr>
-<tr><td class="num">66</td><td class="ko" lang="ko">향기</td><td class="kana">ヒャンギ</td><td>香り</td></tr>
-<tr><td class="num">67</td><td class="ko" lang="ko">안되다</td><td class="kana">アンドゥェダ</td><td>うまく行かない</td></tr>
-<tr><td class="num">68</td><td class="ko" lang="ko">화재</td><td class="kana">ファジェ</td><td>火災、火事</td></tr>
-<tr><td class="num">69</td><td class="ko" lang="ko">음성</td><td class="kana">ウムソン</td><td>音声</td></tr>
-<tr><td class="num">70</td><td class="ko" lang="ko">주유소</td><td class="kana">チュユソ</td><td>ガソリンスタンド、給油所</td></tr>
-<tr><td class="num">71</td><td class="ko" lang="ko">숙소</td><td class="kana">スクソ</td><td>宿</td></tr>
-<tr><td class="num">72</td><td class="ko" lang="ko">악몽</td><td class="kana">アクモン</td><td>悪夢</td></tr>
-<tr><td class="num">73</td><td class="ko" lang="ko">얼다</td><td class="kana">オルダ</td><td>凍る</td></tr>
-<tr><td class="num">74</td><td class="ko" lang="ko">그저</td><td class="kana">クジョ</td><td>ただ</td></tr>
-<tr><td class="num">75</td><td class="ko" lang="ko">젊은이</td><td class="kana">チョムウンイ</td><td>若者</td></tr>
-<tr><td class="num">76</td><td class="ko" lang="ko">전구</td><td class="kana">チョング</td><td>電球</td></tr>
-<tr><td class="num">77</td><td class="ko" lang="ko">반가워하다</td><td class="kana">パンガウォハダ</td><td>懐かしがる</td></tr>
-<tr><td class="num">78</td><td class="ko" lang="ko">예습</td><td class="kana">イェスプ</td><td>予習</td></tr>
-<tr><td class="num">79</td><td class="ko" lang="ko">대표적</td><td class="kana">テピョジョク</td><td>代表的</td></tr>
-<tr><td class="num">80</td><td class="ko" lang="ko">요가</td><td class="kana">ヨガ</td><td>ヨガ</td></tr>
-<tr><td class="num">81</td><td class="ko" lang="ko">술자리</td><td class="kana">スルジャリ</td><td>飲み会</td></tr>
-<tr><td class="num">82</td><td class="ko" lang="ko">상담실</td><td class="kana">サンダムシル</td><td>相談室</td></tr>
-<tr><td class="num">83</td><td class="ko" lang="ko">지식</td><td class="kana">チシク</td><td>知識</td></tr>
-<tr><td class="num">84</td><td class="ko" lang="ko">기억</td><td class="kana">キオク</td><td>記憶</td></tr>
-<tr><td class="num">85</td><td class="ko" lang="ko">접다</td><td class="kana">チョプタ</td><td>折る、畳む</td></tr>
-<tr><td class="num">86</td><td class="ko" lang="ko">그만큼</td><td class="kana">クマンクム</td><td>それくらい</td></tr>
-<tr><td class="num">87</td><td class="ko" lang="ko">헤어스타일</td><td class="kana">ヘオスタイル</td><td>ヘアスタイル</td></tr>
-<tr><td class="num">88</td><td class="ko" lang="ko">어쨌든</td><td class="kana">オチェットゥン</td><td>とにかく、いずれにせよ</td></tr>
-<tr><td class="num">89</td><td class="ko" lang="ko">무늬</td><td class="kana">ムヌィ</td><td>柄、模様</td></tr>
-<tr><td class="num">90</td><td class="ko" lang="ko">우정</td><td class="kana">ウジョン</td><td>友情</td></tr>
-<tr><td class="num">91</td><td class="ko" lang="ko">신문사</td><td class="kana">シンムンサ</td><td>新聞社</td></tr>
-<tr><td class="num">92</td><td class="ko" lang="ko">과제</td><td class="kana">クァジェ</td><td>課題</td></tr>
-<tr><td class="num">93</td><td class="ko" lang="ko">응원</td><td class="kana">ウンウォン</td><td>応援</td></tr>
-<tr><td class="num">94</td><td class="ko" lang="ko">복</td><td class="kana">ポク</td><td>福</td></tr>
-<tr><td class="num">95</td><td class="ko" lang="ko">벨</td><td class="kana">ペル</td><td>ベル</td></tr>
-<tr><td class="num">96</td><td class="ko" lang="ko">주장</td><td class="kana">チュジャン</td><td>主張</td></tr>
-<tr><td class="num">97</td><td class="ko" lang="ko">홀수</td><td class="kana">ホルス</td><td>奇数</td></tr>
-<tr><td class="num">98</td><td class="ko" lang="ko">개방적</td><td class="kana">ケバンジョク</td><td>開放的</td></tr>
-<tr><td class="num">99</td><td class="ko" lang="ko">짐승</td><td class="kana">チムスン</td><td>獣</td></tr>
-<tr><td class="num">100</td><td class="ko" lang="ko">유리창</td><td class="kana">ユリチャン</td><td>窓ガラス</td></tr>
+<tr><td class="num">1</td><td class="pic"><img src="../images-thumb/3501.webp" alt="日差しのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">햇볕</td><td class="kana">ヘッピョッ</td><td>日差し、日光</td></tr>
+<tr><td class="num">2</td><td class="pic"><img src="../images-thumb/3502.webp" alt="室内のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">실내</td><td class="kana">シルネ</td><td>室内</td></tr>
+<tr><td class="num">3</td><td class="pic"><img src="../images-thumb/3503.webp" alt="翻訳のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">번역</td><td class="kana">ポンヨク</td><td>翻訳</td></tr>
+<tr><td class="num">4</td><td class="pic"><img src="../images-thumb/3504.webp" alt="あざむくのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">속이다</td><td class="kana">ソクイダ</td><td>あざむく、だます</td></tr>
+<tr><td class="num">5</td><td class="pic"><img src="../images-thumb/3505.webp" alt="ロットのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">로또</td><td class="kana">ロト</td><td>ロット、宝くじ</td></tr>
+<tr><td class="num">6</td><td class="pic"><img src="../images-thumb/3506.webp" alt="不可能のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">불가능</td><td class="kana">プルガヌン</td><td>不可能</td></tr>
+<tr><td class="num">7</td><td class="pic"><img src="../images-thumb/3507.webp" alt="十日のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">열흘</td><td class="kana">ヨルフル</td><td>十日</td></tr>
+<tr><td class="num">8</td><td class="pic"><img src="../images-thumb/3508.webp" alt="自販機のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">자판기</td><td class="kana">チャパンギ</td><td>自販機</td></tr>
+<tr><td class="num">9</td><td class="pic"><img src="../images-thumb/3509.webp" alt="小遣いのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">용돈</td><td class="kana">ヨンドン</td><td>小遣い</td></tr>
+<tr><td class="num">10</td><td class="pic"><img src="../images-thumb/3510.webp" alt="遠くないのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">머지않다</td><td class="kana">モジアンタ</td><td>遠くない</td></tr>
+<tr><td class="num">11</td><td class="pic"><img src="../images-thumb/3511.webp" alt="成すのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">이루다</td><td class="kana">イルダ</td><td>成す、作り上げる</td></tr>
+<tr><td class="num">12</td><td class="pic"><img src="../images-thumb/3512.webp" alt="保管室のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">보관실</td><td class="kana">ポグァンシル</td><td>保管室</td></tr>
+<tr><td class="num">13</td><td class="pic"><img src="../images-thumb/3513.webp" alt="聖堂のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">성당</td><td class="kana">ソンダン</td><td>聖堂</td></tr>
+<tr><td class="num">14</td><td class="pic"><img src="../images-thumb/3514.webp" alt="あれこれのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">이것저것</td><td class="kana">イゴッチョゴッ</td><td>あれこれ</td></tr>
+<tr><td class="num">15</td><td class="pic"><img src="../images-thumb/3515.webp" alt="相談のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">의논</td><td class="kana">ウィノン</td><td>相談、議論</td></tr>
+<tr><td class="num">16</td><td class="pic"><img src="../images-thumb/3516.webp" alt="憎いのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">밉다</td><td class="kana">ミプタ</td><td>憎い、醜い</td></tr>
+<tr><td class="num">17</td><td class="pic"><img src="../images-thumb/3517.webp" alt="処理のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">처리</td><td class="kana">チョリ</td><td>処理</td></tr>
+<tr><td class="num">18</td><td class="pic"><img src="../images-thumb/3518.webp" alt="髪のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">머리카락</td><td class="kana">モリカラク</td><td>髪、髪の毛</td></tr>
+<tr><td class="num">19</td><td class="pic"><img src="../images-thumb/3519.webp" alt="作業のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">작업</td><td class="kana">チャクオプ</td><td>作業</td></tr>
+<tr><td class="num">20</td><td class="pic"><img src="../images-thumb/3520.webp" alt="あれこれのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">이런저런</td><td class="kana">イロンジョロン</td><td>あれこれ</td></tr>
+<tr><td class="num">21</td><td class="pic"><img src="../images-thumb/3521.webp" alt="外のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">바깥</td><td class="kana">パカッ</td><td>外、屋外、表</td></tr>
+<tr><td class="num">22</td><td class="pic"><img src="../images-thumb/3522.webp" alt="とてつもないのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">황당하다</td><td class="kana">ファンダンハダ</td><td>とてつもない、とんでもない</td></tr>
+<tr><td class="num">23</td><td class="pic"><img src="../images-thumb/3523.webp" alt="レジのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">계산대</td><td class="kana">キェサンデ</td><td>レジ</td></tr>
+<tr><td class="num">24</td><td class="pic"><img src="../images-thumb/3524.webp" alt="十分だのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">넉넉하다</td><td class="kana">ノクノクハダ</td><td>十分だ、豊かだ</td></tr>
+<tr><td class="num">25</td><td class="pic"><img src="../images-thumb/3525.webp" alt="取るのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">떼다</td><td class="kana">テダ</td><td>取る、離す</td></tr>
+<tr><td class="num">26</td><td class="pic"><img src="../images-thumb/3526.webp" alt="母音のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">모음</td><td class="kana">モウム</td><td>母音</td></tr>
+<tr><td class="num">27</td><td class="pic"><img src="../images-thumb/3527.webp" alt="少なくなるのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">적어지다</td><td class="kana">チョクオジダ</td><td>少なくなる</td></tr>
+<tr><td class="num">28</td><td class="pic"><img src="../images-thumb/3528.webp" alt="無用だのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">쓸데없다</td><td class="kana">スルデオプタ</td><td>無用だ、使い道がない</td></tr>
+<tr><td class="num">29</td><td class="pic"><img src="../images-thumb/3529.webp" alt="暖かいのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">포근하다</td><td class="kana">ポグンハダ</td><td>暖かい、穏やかだ</td></tr>
+<tr><td class="num">30</td><td class="pic"><img src="../images-thumb/3530.webp" alt="赤いのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">붉다</td><td class="kana">プクタ</td><td>赤い</td></tr>
+<tr><td class="num">31</td><td class="pic"><img src="../images-thumb/3531.webp" alt="ことわざのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">속담</td><td class="kana">ソクタム</td><td>ことわざ</td></tr>
+<tr><td class="num">32</td><td class="pic"><img src="../images-thumb/3532.webp" alt="激励のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">격려</td><td class="kana">キョクリョ</td><td>激励</td></tr>
+<tr><td class="num">33</td><td class="pic"><img src="../images-thumb/3533.webp" alt="用心することのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">조심</td><td class="kana">チョシム</td><td>用心すること</td></tr>
+<tr><td class="num">34</td><td class="pic"><img src="../images-thumb/3534.webp" alt="ボックスのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">박스</td><td class="kana">パクス</td><td>ボックス</td></tr>
+<tr><td class="num">35</td><td class="pic"><img src="../images-thumb/3535.webp" alt="同窓のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">동창</td><td class="kana">トンチャン</td><td>同窓</td></tr>
+<tr><td class="num">36</td><td class="pic"><img src="../images-thumb/3536.webp" alt="一日一日のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">하루하루</td><td class="kana">ハルハル</td><td>一日一日</td></tr>
+<tr><td class="num">37</td><td class="pic"><img src="../images-thumb/3537.webp" alt="後半戦のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">후반전</td><td class="kana">フバンジョン</td><td>後半戦</td></tr>
+<tr><td class="num">38</td><td class="pic"><img src="../images-thumb/3538.webp" alt="会費のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">회비</td><td class="kana">フェビ</td><td>会費</td></tr>
+<tr><td class="num">39</td><td class="pic"><img src="../images-thumb/3539.webp" alt="手数料のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">수수료</td><td class="kana">ススリョ</td><td>手数料</td></tr>
+<tr><td class="num">40</td><td class="pic"><img src="../images-thumb/3540.webp" alt="(男性が)結婚するのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">장가가다</td><td class="kana">チャンガガダ</td><td>(男性が)結婚する</td></tr>
+<tr><td class="num">41</td><td class="pic"><img src="../images-thumb/3541.webp" alt="しゃくにさわるのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">속상하다</td><td class="kana">ソクサンハダ</td><td>しゃくにさわる、気に障る</td></tr>
+<tr><td class="num">42</td><td class="pic"><img src="../images-thumb/3542.webp" alt="人生のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">인생</td><td class="kana">インセン</td><td>人生</td></tr>
+<tr><td class="num">43</td><td class="pic"><img src="../images-thumb/3543.webp" alt="布団のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">이불</td><td class="kana">イブル</td><td>布団</td></tr>
+<tr><td class="num">44</td><td class="pic"><img src="../images-thumb/3544.webp" alt="購入のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">구입</td><td class="kana">クイプ</td><td>購入</td></tr>
+<tr><td class="num">45</td><td class="pic"><img src="../images-thumb/3545.webp" alt="中心地のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">중심지</td><td class="kana">チュンシムジ</td><td>中心地</td></tr>
+<tr><td class="num">46</td><td class="pic"><img src="../images-thumb/3546.webp" alt="怖いのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">무서워하다</td><td class="kana">ムソウォハダ</td><td>怖い</td></tr>
+<tr><td class="num">47</td><td class="pic"><img src="../images-thumb/3547.webp" alt="喉が渇くのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">목마르다</td><td class="kana">モクマルダ</td><td>喉が渇く</td></tr>
+<tr><td class="num">48</td><td class="pic"><img src="../images-thumb/3548.webp" alt="哲学のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">철학</td><td class="kana">チョルハク</td><td>哲学</td></tr>
+<tr><td class="num">49</td><td class="pic"><img src="../images-thumb/3549.webp" alt="隠れるのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">숨다</td><td class="kana">スムダ</td><td>隠れる</td></tr>
+<tr><td class="num">50</td><td class="pic"><img src="../images-thumb/3550.webp" alt="下着のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">내복</td><td class="kana">ネボク</td><td>下着</td></tr>
+<tr><td class="num">51</td><td class="pic"><img src="../images-thumb/3551.webp" alt="市外バスのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">시외버스</td><td class="kana">シウェボス</td><td>市外バス</td></tr>
+<tr><td class="num">52</td><td class="pic"><img src="../images-thumb/3552.webp" alt="法事のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">제사</td><td class="kana">チェサ</td><td>法事、祭祀</td></tr>
+<tr><td class="num">53</td><td class="pic"><img src="../images-thumb/3553.webp" alt="ありふれているのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">흔하다</td><td class="kana">フンハダ</td><td>ありふれている</td></tr>
+<tr><td class="num">54</td><td class="pic"><img src="../images-thumb/3554.webp" alt="外来語のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">외래어</td><td class="kana">ウェレオ</td><td>外来語</td></tr>
+<tr><td class="num">55</td><td class="pic"><img src="../images-thumb/3555.webp" alt="小言のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">잔소리</td><td class="kana">チャンソリ</td><td>小言</td></tr>
+<tr><td class="num">56</td><td class="pic"><img src="../images-thumb/3556.webp" alt="酢のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">식초</td><td class="kana">シクチョ</td><td>酢</td></tr>
+<tr><td class="num">57</td><td class="pic"><img src="../images-thumb/3557.webp" alt="王のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">왕</td><td class="kana">ワン</td><td>王</td></tr>
+<tr><td class="num">58</td><td class="pic"><img src="../images-thumb/3558.webp" alt="認めるのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">알아주다</td><td class="kana">アルアジュダ</td><td>認める</td></tr>
+<tr><td class="num">59</td><td class="pic"><img src="../images-thumb/3559.webp" alt="集中力のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">집중력</td><td class="kana">チプチュンリョク</td><td>集中力</td></tr>
+<tr><td class="num">60</td><td class="pic"><img src="../images-thumb/3560.webp" alt="進み出るのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">나서다</td><td class="kana">ナソダ</td><td>進み出る、関与する</td></tr>
+<tr><td class="num">61</td><td class="pic"><img src="../images-thumb/3561.webp" alt="一息のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">한숨</td><td class="kana">ハンスム</td><td>一息、一休み、溜息</td></tr>
+<tr><td class="num">62</td><td class="pic"><img src="../images-thumb/3562.webp" alt="代わりのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">대신</td><td class="kana">テシン</td><td>代わり</td></tr>
+<tr><td class="num">63</td><td class="pic"><img src="../images-thumb/3563.webp" alt="新婚旅行のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">신혼여행</td><td class="kana">シンホンヨヘン</td><td>新婚旅行</td></tr>
+<tr><td class="num">64</td><td class="pic"><img src="../images-thumb/3564.webp" alt="販売のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">판매</td><td class="kana">パンメ</td><td>販売</td></tr>
+<tr><td class="num">65</td><td class="pic"><img src="../images-thumb/3565.webp" alt="農夫のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">농부</td><td class="kana">ノンブ</td><td>農夫</td></tr>
+<tr><td class="num">66</td><td class="pic"><img src="../images-thumb/3566.webp" alt="香りのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">향기</td><td class="kana">ヒャンギ</td><td>香り</td></tr>
+<tr><td class="num">67</td><td class="pic"><img src="../images-thumb/3567.webp" alt="うまく行かないのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">안되다</td><td class="kana">アンドゥェダ</td><td>うまく行かない</td></tr>
+<tr><td class="num">68</td><td class="pic"><img src="../images-thumb/3568.webp" alt="火災のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">화재</td><td class="kana">ファジェ</td><td>火災、火事</td></tr>
+<tr><td class="num">69</td><td class="pic"><img src="../images-thumb/3569.webp" alt="音声のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">음성</td><td class="kana">ウムソン</td><td>音声</td></tr>
+<tr><td class="num">70</td><td class="pic"><img src="../images-thumb/3570.webp" alt="ガソリンスタンドのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">주유소</td><td class="kana">チュユソ</td><td>ガソリンスタンド、給油所</td></tr>
+<tr><td class="num">71</td><td class="pic"><img src="../images-thumb/3571.webp" alt="宿のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">숙소</td><td class="kana">スクソ</td><td>宿</td></tr>
+<tr><td class="num">72</td><td class="pic"><img src="../images-thumb/3572.webp" alt="悪夢のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">악몽</td><td class="kana">アクモン</td><td>悪夢</td></tr>
+<tr><td class="num">73</td><td class="pic"><img src="../images-thumb/3573.webp" alt="凍るのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">얼다</td><td class="kana">オルダ</td><td>凍る</td></tr>
+<tr><td class="num">74</td><td class="pic"><img src="../images-thumb/3574.webp" alt="ただのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">그저</td><td class="kana">クジョ</td><td>ただ</td></tr>
+<tr><td class="num">75</td><td class="pic"><img src="../images-thumb/3575.webp" alt="若者のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">젊은이</td><td class="kana">チョムウンイ</td><td>若者</td></tr>
+<tr><td class="num">76</td><td class="pic"><img src="../images-thumb/3576.webp" alt="電球のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">전구</td><td class="kana">チョング</td><td>電球</td></tr>
+<tr><td class="num">77</td><td class="pic"><img src="../images-thumb/3577.webp" alt="懐かしがるのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">반가워하다</td><td class="kana">パンガウォハダ</td><td>懐かしがる</td></tr>
+<tr><td class="num">78</td><td class="pic"><img src="../images-thumb/3578.webp" alt="予習のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">예습</td><td class="kana">イェスプ</td><td>予習</td></tr>
+<tr><td class="num">79</td><td class="pic"><img src="../images-thumb/3579.webp" alt="代表的のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">대표적</td><td class="kana">テピョジョク</td><td>代表的</td></tr>
+<tr><td class="num">80</td><td class="pic"><img src="../images-thumb/3580.webp" alt="ヨガのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">요가</td><td class="kana">ヨガ</td><td>ヨガ</td></tr>
+<tr><td class="num">81</td><td class="pic"><img src="../images-thumb/3581.webp" alt="飲み会のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">술자리</td><td class="kana">スルジャリ</td><td>飲み会</td></tr>
+<tr><td class="num">82</td><td class="pic"><img src="../images-thumb/3582.webp" alt="相談室のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">상담실</td><td class="kana">サンダムシル</td><td>相談室</td></tr>
+<tr><td class="num">83</td><td class="pic"><img src="../images-thumb/3583.webp" alt="知識のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">지식</td><td class="kana">チシク</td><td>知識</td></tr>
+<tr><td class="num">84</td><td class="pic"><img src="../images-thumb/3584.webp" alt="記憶のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">기억</td><td class="kana">キオク</td><td>記憶</td></tr>
+<tr><td class="num">85</td><td class="pic"><img src="../images-thumb/3585.webp" alt="折るのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">접다</td><td class="kana">チョプタ</td><td>折る、畳む</td></tr>
+<tr><td class="num">86</td><td class="pic"><img src="../images-thumb/3586.webp" alt="それくらいのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">그만큼</td><td class="kana">クマンクム</td><td>それくらい</td></tr>
+<tr><td class="num">87</td><td class="pic"><img src="../images-thumb/3587.webp" alt="ヘアスタイルのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">헤어스타일</td><td class="kana">ヘオスタイル</td><td>ヘアスタイル</td></tr>
+<tr><td class="num">88</td><td class="pic"><img src="../images-thumb/3588.webp" alt="とにかくのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">어쨌든</td><td class="kana">オチェットゥン</td><td>とにかく、いずれにせよ</td></tr>
+<tr><td class="num">89</td><td class="pic"><img src="../images-thumb/3589.webp" alt="柄のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">무늬</td><td class="kana">ムヌィ</td><td>柄、模様</td></tr>
+<tr><td class="num">90</td><td class="pic"><img src="../images-thumb/3590.webp" alt="友情のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">우정</td><td class="kana">ウジョン</td><td>友情</td></tr>
+<tr><td class="num">91</td><td class="pic"><img src="../images-thumb/3591.webp" alt="新聞社のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">신문사</td><td class="kana">シンムンサ</td><td>新聞社</td></tr>
+<tr><td class="num">92</td><td class="pic"><img src="../images-thumb/3592.webp" alt="課題のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">과제</td><td class="kana">クァジェ</td><td>課題</td></tr>
+<tr><td class="num">93</td><td class="pic"><img src="../images-thumb/3593.webp" alt="応援のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">응원</td><td class="kana">ウンウォン</td><td>応援</td></tr>
+<tr><td class="num">94</td><td class="pic"><img src="../images-thumb/3594.webp" alt="福のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">복</td><td class="kana">ポク</td><td>福</td></tr>
+<tr><td class="num">95</td><td class="pic"><img src="../images-thumb/3595.webp" alt="ベルのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">벨</td><td class="kana">ペル</td><td>ベル</td></tr>
+<tr><td class="num">96</td><td class="pic"><img src="../images-thumb/3596.webp" alt="主張のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">주장</td><td class="kana">チュジャン</td><td>主張</td></tr>
+<tr><td class="num">97</td><td class="pic"><img src="../images-thumb/3597.webp" alt="奇数のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">홀수</td><td class="kana">ホルス</td><td>奇数</td></tr>
+<tr><td class="num">98</td><td class="pic"><img src="../images-thumb/3598.webp" alt="開放的のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">개방적</td><td class="kana">ケバンジョク</td><td>開放的</td></tr>
+<tr><td class="num">99</td><td class="pic"><img src="../images-thumb/3599.webp" alt="獣のイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">짐승</td><td class="kana">チムスン</td><td>獣</td></tr>
+<tr><td class="num">100</td><td class="pic"><img src="../images-thumb/3600.webp" alt="窓ガラスのイラスト" width="44" height="44" loading="lazy" decoding="async"></td><td class="ko" lang="ko">유리창</td><td class="kana">ユリチャン</td><td>窓ガラス</td></tr>
     </tbody>
   </table>
   <div class="note">読みガイドはカタカナによる目安です。パッチム（終声）や連音化により、実際の発音とは異なる場合があります。正確な発音は音声付き辞書もあわせてご確認ください。</div>
@@ -169,7 +181,7 @@
   </nav>
 </div>
 <footer class="nav">
-  <a href="../">アプリトップ</a><a href="./">単語帳一覧</a><a href="../about.html">このアプリについて</a><a href="../privacy.html">プライバシーポリシー</a>
+  <a href="../">アプリトップ</a><a href="./">単語帳一覧</a><a href="../about.html">このアプリについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="../operator.html">運営者情報</a>
 </footer>
 </div>
 </body>
