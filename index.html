@@ -3942,9 +3942,16 @@ function cancelHomeCountdown(){if(!_counting)return;_homeCleanupCd();stopSpeak()
  *   ホームに戻ってきたら10秒から数えなおす（リセット）。 */
 const NQ_SEC=10;
 let _nqAfterQuiz=false,_nqArmed=false,_nqIv=null,_nqPoll=null,_nqLeft=0;
+/* ホームの下の説明文（#home-about）を読んでいるか。画面の下から120px以上見えていたら「読んでいる」とみなす */
+function aboutReading(){
+  const e=document.getElementById("home-about");if(!e)return false;
+  const r=e.getBoundingClientRect();
+  return r.height>0&&r.top<window.innerHeight-120;
+}
 /* いまカウントダウンを進めてよい状態か（ホームにいて、ほかの画面・演出が出ていないか） */
 function nqBusy(){
   try{
+    if(aboutReading())return true;  // ホームの下の説明文を読んでいる間は始めない
     if(document.hidden)return true; // 他のアプリを見ている・閉じている間は進めない（メール指示 2026-08-31）
     const home=document.getElementById("s-home");
     if(!home||!home.classList.contains("on"))return true;
@@ -4002,9 +4009,30 @@ let _nqLastAct=Date.now();
 function nqTouch(){_nqLastAct=Date.now();if(_nqArmed)nqDisarm();} // 操作したら一旦引っこめる
 ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>document.addEventListener(ev,nqTouch,{passive:true,capture:true}));
 document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){nqStopBar();try{cancelHomeCountdown();}catch(e){}try{d5StopCountdown();}catch(e){}} // 他アプリ・閉じたら止める
+  if(document.hidden)pauseAutoStart(); // 他アプリ・別のタブ（記事など）・閉じたら止める
   else{_nqLastAct=Date.now();}
 });
+/* 自動で始まるもの（つぎの問題・3-2-1・今日の5問）をまとめて止める。
+   今日の5問の案内は「中断」にはせず、読み終わってホームに戻ったら出しなおす */
+function pauseAutoStart(){
+  nqStopBar();
+  try{cancelHomeCountdown();}catch(e){}
+  try{d5StopCountdown();}catch(e){}
+  try{
+    if(_killAutoD5()){
+      localStorage.removeItem(LS_D5AUTO);_d5AutoSession=false;
+      setTimeout(maybeAutoDaily5,800); // 読んでいる間は maybeAutoDaily5 の中で待つ
+    }
+  }catch(e){}
+}
+/* 説明文までスクロールしたら止め、ホームに戻ったら10秒を数えなおす */
+let _aboutOn=false;
+window.addEventListener("scroll",()=>{
+  const on=aboutReading();
+  if(on===_aboutOn)return;
+  _aboutOn=on;
+  if(on)pauseAutoStart();else _nqLastAct=Date.now();
+},{passive:true});
 setInterval(()=>{
   if(_nqArmed||_nqIv)return;
   if(Date.now()-_nqLastAct<NQ_IDLE_MS)return;
@@ -6461,6 +6489,7 @@ function d5Skipped(k){
 function maybeAutoDaily5(){
   try{
     if(document.querySelector(".rest-ask")){setTimeout(maybeAutoDaily5,800);return;} // おやすみチケットの確認を先に済ませる（メール指示 2026-08-01）
+    if(document.hidden||aboutReading()){setTimeout(maybeAutoDaily5,800);return;} // 説明文や別のタブの記事を読んでいる間は待つ
     if(document.getElementById("coach"))return;                    // 使い方ガイドの表示中（閉じたときに改めて呼ばれる）
     if(document.getElementById("a2hs"))return;                     // ホーム画面への追加を案内している最中（閉じたときに改めて呼ばれる）
     if(document.getElementById("resume-ask"))return;               // 前回の途中の復帰をたずねている最中
