@@ -264,7 +264,7 @@ const idxBody = `
 <div class="card">
   <h1>韓国語単語帳一覧<br><small style="font-size:15px;color:#6b5f58;font-weight:400">TOPIK初級・中級 全${totalWords}語をカナ読み付きで無料公開</small></h1>
   <p class="lead">k-tangoに収録されている韓国語単語 全${totalWords}語（初級${begTotal}語・中級${midTotal}語）を、WORLDごとの一覧ページで公開しています。すべてのページにカタカナの読みガイドと日本語訳付き。ブックマークして単語帳としてご利用ください。</p>
-  <p>収録語彙はTOPIK（韓国語能力試験）の公開語彙リストをもとにしています。初級はTOPIK I（1〜2級）、中級はTOPIK II（3〜4級）レベルに対応し、各WORLDは約100語ずつに区切られています。一覧で予習したあと、<a href="../">無料の単語テストアプリ</a>で四択・書き取りテストに挑戦すると効率よく定着します。</p>
+  <p>k-tangoの収録単語は、TOPIK初級・中級に相当する${totalWords.toLocaleString("en-US")}単語です。初級はTOPIK I（1〜2級）、中級はTOPIK II（3〜4級）レベルに対応し、各WORLDは約100語ずつに区切られています。一覧で予習したあと、<a href="../">無料の単語テストアプリ</a>で四択・書き取りテストに挑戦すると効率よく定着します。</p>
   <h2>初級（TOPIK I）全${begTotal}語 — WORLD01〜17</h2>
   <p>あいさつ・数字・食べ物・家族など、韓国語学習の土台になる基礎語彙です。初めて韓国語を学ぶ方はWORLD01から順に進めるのがおすすめです。</p>
   <ul class="roomlist">
