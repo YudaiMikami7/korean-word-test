@@ -17,6 +17,10 @@ const BEGINNER = loadArray("words-beginner.js", "BEGINNER_WORDS");
 const MIDDLE = loadArray("words-middle.js", "MIDDLE_WORDS");
 const LEGACY = loadArray("index.html", "WORDS"); // 中級WORLD01の100語
 
+// 単語→画像（words-images.js）。画像が無い単語は空欄にする
+const WORD_IMG = eval("(" + fs.readFileSync(path.join(ROOT, "words-images.js"), "utf8").match(/const WORD_IMG=(\{[\s\S]*?\});?/)[1] + ")");
+const NOTES = require("./learn_notes.js"); // ページごとの「押さえたい3語」
+
 /* ---------- ハングル→カナ（発音の目安） ---------- */
 const INI = ["k","kk","n","t","tt","r","m","p","pp","s","ss","","ch","jj","ch2","k","t","p","h"];
 // 頭子音の行: [ア段,イ段,ウ段,エ段,オ段]
@@ -122,6 +126,14 @@ const css = `
   .note{background:#FFF4E6;border:1px solid #F2D9B3;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6b5f58;margin:14px 0}
   .cta{display:inline-block;margin:10px 0 4px;background:#1f1a17;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:13px 24px;border-radius:999px}
   a{color:#C25A00}
+  td.pic{width:52px;padding:4px}
+  td.pic img{display:block;width:44px;height:44px;object-fit:contain}
+  .pick{background:#FFF9F1;border:1px solid #F2D9B3;border-radius:12px;padding:12px 14px;margin:10px 0}
+  .pick h3{font-size:17px;margin:0 0 4px}
+  .pick h3 span{font-size:13.5px;font-weight:400;color:#6b5f58;margin-left:8px}
+  .pick p{margin:0 0 6px}
+  .pick .ex{margin:0;font-size:14.5px;color:#4a403a}
+  .pick .ex b{display:block;font-size:15.5px;color:#1f1a17}
   nav.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;font-weight:700;font-size:14.5px}
   footer.nav{margin-top:28px;text-align:center;font-size:14px;line-height:2.2}
   footer.nav a{color:#fff;font-weight:700;margin:0 10px;text-decoration:none}
@@ -129,10 +141,10 @@ const css = `
   .roomlist li{background:#FFF4E6;border:1px solid #F2D9B3;border-radius:12px}
   .roomlist a{display:block;padding:11px 13px;text-decoration:none;font-weight:700;font-size:14.5px}
   .roomlist span{display:block;font-weight:400;font-size:12.5px;color:#6b5f58}
-  @media(max-width:560px){.roomlist{grid-template-columns:1fr}.wrap{padding:20px 10px 56px}.card{padding:20px 12px}}
+  @media(max-width:560px){.roomlist{grid-template-columns:1fr}.wrap{padding:20px 10px 56px}.card{padding:20px 12px}th,td{padding:7px 4px}td.kana{white-space:normal}}
 `;
 const footerNav = `<footer class="nav">
-  <a href="../">アプリトップ</a><a href="./">単語帳一覧</a><a href="../about.html">このアプリについて</a><a href="../privacy.html">プライバシーポリシー</a>
+  <a href="../">アプリトップ</a><a href="./">単語帳一覧</a><a href="../about.html">このアプリについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="../operator.html">運営者情報</a>
 </footer>`;
 
 function pageHTML({ title, desc, url, body, breadcrumbs }) {
@@ -155,6 +167,7 @@ function pageHTML({ title, desc, url, body, breadcrumbs }) {
 <link rel="canonical" href="${url}">
 <script type="application/ld+json">${bc}</script>
 <style>${css}</style>
+<script src="../ga.js?v=2512"></script>
 </head>
 <body>
 <div class="wrap">
@@ -180,8 +193,16 @@ rooms.forEach((r, i) => {
   const desc = `${levelDesc}のうち${r.title}に収録された${st.total}語を、カナ読みガイド・日本語訳付きで一覧掲載。${sampleTxt.replace(/「|」/g, "").slice(0, 60)}などを収録。無料の単語テストアプリk-tangoと連動。`;
   const url = `${SITE}/learn/${r.slug}`;
   const prev = rooms[i - 1], next = rooms[i + 1];
+  const picks = (NOTES[r.slug] || []).map(([ko, note, ex, exJa]) => {
+    const w = r.words.find(x => x.ko === ko);
+    if (!w) throw new Error(`learn_notes.js: ${r.slug} に「${ko}」は収録されていません`);
+    return `<div class="pick"><h3><b lang="ko">${ko}</b><span>${w.ja}</span></h3><p>${note}</p><p class="ex"><b lang="ko">${ex}</b>${exJa}</p></div>`;
+  }).join("\n");
+  if (!picks) throw new Error(`learn_notes.js: ${r.slug} の解説がありません`);
+  const pic = w => WORD_IMG[w.ko] ? `<img src="../${WORD_IMG[w.ko]}" alt="${w.ja.split("、")[0]}のイラスト" width="44" height="44" loading="lazy" decoding="async">` : "";
+  const hasPic = r.words.some(w => WORD_IMG[w.ko]); // 画像が1枚も無いページ（中級WORLD01）では「絵」の列を出さない
   const rows = r.words.map((w, j) =>
-    `<tr><td class="num">${j + 1}</td><td class="ko" lang="ko">${w.ko}</td><td class="kana">${toKana(w.ko)}</td><td>${w.ja}</td></tr>`).join("\n");
+    `<tr><td class="num">${j + 1}</td>${hasPic ? `<td class="pic">${pic(w)}</td>` : ""}<td class="ko" lang="ko">${w.ko}</td><td class="kana">${toKana(w.ko)}</td><td>${w.ja}</td></tr>`).join("\n");
   const body = `
 <header class="site"><a href="../">k-tango</a><span>›</span><a href="./">単語帳一覧</a><span>›</span><span>${r.title}</span></header>
 <div class="card">
@@ -191,9 +212,11 @@ rooms.forEach((r, i) => {
   <h2>学習のヒント</h2>
   <p>${HINTS[i % HINTS.length]}</p>
   <p><a class="cta" href="../">▶ この単語をアプリでテストする（無料）</a></p>
+  <h2>このページで押さえたい3語</h2>
+${picks}
   <h2>${r.title} 単語リスト（${st.total}語）</h2>
   <table>
-    <thead><tr><th>#</th><th>韓国語</th><th>読みガイド</th><th>意味（日本語）</th></tr></thead>
+    <thead><tr><th>#</th>${hasPic ? "<th>絵</th>" : ""}<th>韓国語</th><th>読みガイド</th><th>意味（日本語）</th></tr></thead>
     <tbody>
 ${rows}
     </tbody>
@@ -211,6 +234,23 @@ ${rows}
 });
 
 /* ---------- 一覧ページ ---------- */
+// guide/ のページ。追加したらここにも足す（一覧ページのリンクと sitemap に使う）
+const GUIDES = [
+  ["forgetting-curve", "「韓国語の単語が覚えられない」を科学で解決する — 忘却曲線と分散学習の実践ガイド"],
+  ["topik-vocab", "TOPIK単語対策：初級1,671語・中級2,662語をどの順番で覚えるか"],
+  ["memory-types", "あなたの暗記タイプはどれ？誤答パターンでわかる16タイプ診断の読み方"],
+  ["how-to-use", "k-tangoの使い方：最初の1週間の進め方"],
+  ["review-system", "PWRと復習のしくみ：次に出る単語はどう決まるか"],
+  ["word-data", "収録単語4,333語の分け方と、四択の選択肢の作り方"],
+  ["topik-overview", "TOPIK（韓国語能力試験）とは？級・試験形式・申し込みの流れ"],
+  ["hangul-kentei", "「ハングル」能力検定試験とは？級・合格点・申し込みの流れ"],
+  ["topik-vs-hangul", "TOPIKとハングル検定の違い：目的別の選び方"],
+  ["first-steps", "ハングルを覚えたら次は単語：最初の100語の進め方"],
+  ["kanji-words", "漢字語は音読みから覚える：日本語話者のための単語の増やし方"],
+  ["numbers", "韓国語の数字は2種類：漢字語と固有語の使い分け"],
+  ["pronunciation", "つづりと発音が違う理由：単語で覚える韓国語の発音変化"],
+  ["hada-verbs", "하다で語彙を増やす：動詞と形容詞の見分け方"]
+];
 const totalWords = rooms.reduce((a, r) => a + r.words.length, 0);
 const begTotal = rooms.filter(r => r.lv === "beginner").reduce((a, r) => a + r.words.length, 0);
 const midTotal = totalWords - begTotal;
@@ -224,7 +264,7 @@ const idxBody = `
 <div class="card">
   <h1>韓国語単語帳一覧<br><small style="font-size:15px;color:#6b5f58;font-weight:400">TOPIK初級・中級 全${totalWords}語をカナ読み付きで無料公開</small></h1>
   <p class="lead">k-tangoに収録されている韓国語単語 全${totalWords}語（初級${begTotal}語・中級${midTotal}語）を、WORLDごとの一覧ページで公開しています。すべてのページにカタカナの読みガイドと日本語訳付き。ブックマークして単語帳としてご利用ください。</p>
-  <p>収録語彙はTOPIK（韓国語能力試験）の公開語彙リストをもとにしています。初級はTOPIK I（1〜2級）、中級はTOPIK II（3〜4級）レベルに対応し、各WORLDは約100語ずつに区切られています。一覧で予習したあと、<a href="../">無料の単語テストアプリ</a>で四択・書き取りテストに挑戦すると効率よく定着します。</p>
+  <p>k-tangoの収録単語は、TOPIK初級・中級に相当する${totalWords.toLocaleString("en-US")}単語です。初級はTOPIK I（1〜2級）、中級はTOPIK II（3〜4級）レベルに対応し、各WORLDは約100語ずつに区切られています。一覧で予習したあと、<a href="../">無料の単語テストアプリ</a>で四択・書き取りテストに挑戦すると効率よく定着します。</p>
   <h2>初級（TOPIK I）全${begTotal}語 — WORLD01〜17</h2>
   <p>あいさつ・数字・食べ物・家族など、韓国語学習の土台になる基礎語彙です。初めて韓国語を学ぶ方はWORLD01から順に進めるのがおすすめです。</p>
   <ul class="roomlist">
@@ -242,6 +282,10 @@ ${rooms.filter(r => r.lv === "middle").map(roomLi).join("\n")}
     <li><strong>忘却曲線で復習</strong>：アプリが記憶の定着度を推定し、忘れかけた単語の復習タイミングを自動で提案します。</li>
   </ol>
   <p><a class="cta" href="../">▶ 無料で単語テストを始める</a></p>
+<h2>学習ガイド（読み物）</h2>
+<ul>
+${GUIDES.map(([slug, t]) => `<li><a href="../guide/${slug}.html">${t}</a></li>`).join("\n")}
+</ul>
 </div>`;
 fs.writeFileSync(path.join(outDir, "index.html"), pageHTML({
   title: `韓国語単語帳一覧｜TOPIK初級・中級 全${totalWords}語（カナ読み付き・無料）| k-tango`,
@@ -254,7 +298,8 @@ fs.writeFileSync(path.join(outDir, "index.html"), pageHTML({
 /* ---------- sitemap.xml ---------- */
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
-  ["/", "1.0"], ["/about", "0.7"], ["/privacy", "0.3"], ["/learn/", "0.9"],
+  ["/", "1.0"], ["/about", "0.7"], ["/operator", "0.5"], ["/privacy", "0.3"], ["/learn/", "0.9"],
+  ...GUIDES.map(([slug]) => ["/guide/" + slug, "0.8"]),
   ...rooms.map(r => ["/learn/" + r.slug, "0.8"])
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
